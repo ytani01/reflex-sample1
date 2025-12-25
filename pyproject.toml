@@ -19,10 +19,7 @@ requires = ["uv_build>=0.9.18,<0.10.0"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
-pythonpath = [
-    ".",
-    "simple_game_app",
-]
+pythonpath = ["."]
 
 [dependency-groups]
 dev = [

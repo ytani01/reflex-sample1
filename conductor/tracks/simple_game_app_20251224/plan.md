@@ -13,7 +13,7 @@
     - [x] Task: ゲームの状態（例：スコア、ゲームオーバーフラグ）を管理するReflexのStateを作成 [a58c646]
     - [x] Task: テスト - ゲーム状態の初期化テスト [a58c646]
     - [x] Task: 初期ゲーム状態のセットアップ [ce1eecf]
-- [ ] Task: Conductor - User Manual Verification 'Reflex環境のセットアップと基本的なゲーム構造' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Reflex環境のセットアップと基本的なゲーム構造' (Protocol in workflow.md)
 
 ## Phase 2: コアゲームロジックの実装
 

@@ -1,15 +1,17 @@
-from simple_game_app.simple_game_app import State
+from app2.app2 import State
+
 
 def test_initial_game_state():
     app_state = State()
     assert app_state.score == 0
-    assert app_state.is_playing == False
-    assert app_state.game_over == False
+    assert not app_state.is_playing
+    assert not app_state.game_over
     assert app_state.ball_x == 300
     assert app_state.ball_y == 50
     assert app_state.ball_dx == 5
     assert app_state.ball_dy == 5
     assert app_state.paddle_x == 260
+
 
 def test_reset_game_state():
     app_state = State()
@@ -27,11 +29,10 @@ def test_reset_game_state():
 
     # Assert that all state variables are back to their initial values
     assert app_state.score == 0
-    assert app_state.is_playing == False
-    assert app_state.game_over == False
+    assert not app_state.is_playing
+    assert not app_state.game_over
     assert app_state.ball_x == 300
     assert app_state.ball_y == 50
     assert app_state.ball_dx == 5
     assert app_state.ball_dy == 5
     assert app_state.paddle_x == 260
-

@@ -5,14 +5,15 @@ import reflex as rx
 
 class State(rx.State):
     """The app state."""
+
     score: int = 0
     is_playing: bool = False
     game_over: bool = False
     ball_x: int = 300  # Ball X position
-    ball_y: int = 50   # Ball Y position
-    ball_dx: int = 5   # Ball X direction speed
-    ball_dy: int = 5   # Ball Y direction speed
-    paddle_x: int = 260 # Paddle X position
+    ball_y: int = 50  # Ball Y position
+    ball_dx: int = 5  # Ball X direction speed
+    ball_dy: int = 5  # Ball Y direction speed
+    paddle_x: int = 260  # Paddle X position
 
     def reset_game_state(self):
         self.score = 0
@@ -24,6 +25,7 @@ class State(rx.State):
         self.ball_dy = 5
         self.paddle_x = 260
 
+
 def index() -> rx.Component:
     # Welcome Page (Index)
     return rx.container(
@@ -31,7 +33,7 @@ def index() -> rx.Component:
             rx.vstack(
                 rx.hstack(
                     rx.text(
-                        f"Score: {State.score}", # Bind to State.score
+                        f"Score: {State.score}",  # Bind to State.score
                         id="score_display",
                         font_size="1.5em",
                         margin_bottom="1em",
@@ -47,7 +49,7 @@ def index() -> rx.Component:
                         background_color="blue",
                         position="absolute",
                         bottom="10px",
-                        left=f"{State.paddle_x}px", # Bind to State.paddle_x
+                        left=f"{State.paddle_x}px",  # Bind to State.paddle_x
                     ),
                     rx.box(
                         id="ball",
@@ -56,8 +58,8 @@ def index() -> rx.Component:
                         background_color="red",
                         border_radius="50%",
                         position="absolute",
-                        bottom=f"{State.ball_y}px", # Bind to State.ball_y
-                        left=f"{State.ball_x}px", # Bind to State.ball_x
+                        bottom=f"{State.ball_y}px",  # Bind to State.ball_y
+                        left=f"{State.ball_x}px",  # Bind to State.ball_x
                     ),
                     id="game_area",
                     width="600px",

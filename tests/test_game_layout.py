@@ -1,4 +1,4 @@
-from simple_game_app.simple_game_app import index
+from app2.app2 import index
 from reflex.components.radix.themes.typography.text import (
     Text as RxText,
 )  # Correct class for rx.text
@@ -36,8 +36,13 @@ def find_component_by_id(component, component_id):
 
 def _get_component_text_content(component_child):
     if isinstance(component_child, dict):
-        return str(component_child.get("contents")) if component_child.get("contents") is not None else None
+        return (
+            str(component_child.get("contents"))
+            if component_child.get("contents") is not None
+            else None
+        )
     return str(component_child) if component_child is not None else None
+
 
 def test_game_layout_initial_display():
     # 1. Call the index function to get the root component
@@ -48,7 +53,10 @@ def test_game_layout_initial_display():
     score_display = find_component_by_id(root_component, "score_display")
     assert score_display is not None
     assert isinstance(score_display, RxText)
-    assert _get_component_text_content(score_display.children[0]) == '("Score: "+reflex___state____state__simple_game_app___simple_game_app____state.score_rx_state_)'
+    assert (
+        _get_component_text_content(score_display.children[0])
+        == '("Score: "+reflex___state____state__app2___app2____state.score_rx_state_)'
+    )
 
     # Verify game area
     game_area = find_component_by_id(root_component, "game_area")
@@ -77,4 +85,7 @@ def test_game_layout_initial_display():
     game_message = find_component_by_id(root_component, "game_message")
     assert game_message is not None
     assert isinstance(game_message, RxText)
-    assert _get_component_text_content(game_message.children[0]) == '"Press SPACE to Start!"'
+    assert (
+        _get_component_text_content(game_message.children[0])
+        == '"Press SPACE to Start!"'
+    )
