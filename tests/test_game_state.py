@@ -36,3 +36,29 @@ def test_reset_game_state():
     assert app_state.ball_dx == 5
     assert app_state.ball_dy == 5
     assert app_state.paddle_x == 260
+
+
+def test_start_game_state_transition():
+    app_state = State()
+    # Initial state should be not playing, not game over
+    assert not app_state.is_playing
+    assert not app_state.game_over
+    assert app_state.score == 0
+
+    # Simulate some game progress before restarting
+    app_state.score = 50
+    app_state.game_over = True
+    app_state.ball_x = 100
+    app_state.ball_y = 100
+
+    app_state.start_game()
+
+    # After starting the game, it should be playing, not game over, and score reset
+    assert app_state.is_playing
+    assert not app_state.game_over
+    assert app_state.score == 0
+    assert app_state.ball_x == 300
+    assert app_state.ball_y == 50
+    assert app_state.ball_dx == 5
+    assert app_state.ball_dy == 5
+    assert app_state.paddle_x == 260
