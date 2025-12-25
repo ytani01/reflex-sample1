@@ -62,3 +62,33 @@ def test_start_game_state_transition():
     assert app_state.ball_dx == 5
     assert app_state.ball_dy == 5
     assert app_state.paddle_x == 260
+
+
+def test_paddle_movement_with_buttons():
+    app_state = State()
+    app_state.is_playing = True  # Paddle should only move when game is playing
+    initial_paddle_x = app_state.paddle_x
+
+    # Move left
+    app_state.move_paddle_left()
+    assert app_state.paddle_x < initial_paddle_x
+
+    # Test boundary for moving left
+    app_state.paddle_x = 0
+    app_state.move_paddle_left()
+    assert app_state.paddle_x == 0
+
+    # Move right
+    app_state.move_paddle_right()
+    assert app_state.paddle_x > 0
+
+    # Test boundary for moving right (game_area width 600 - paddle width 80 = 520)
+    app_state.paddle_x = 520
+    app_state.move_paddle_right()
+    assert app_state.paddle_x == 520
+
+    # Test no movement when not playing
+    app_state.is_playing = False
+    app_state.paddle_x = initial_paddle_x
+    app_state.move_paddle_left()
+    assert app_state.paddle_x == initial_paddle_x

@@ -29,6 +29,13 @@ class State(rx.State):
         self.reset_game_state()
         self.is_playing = True
 
+    def move_paddle_left(self):
+        if self.is_playing and not self.game_over:
+            self.paddle_x = max(0, self.paddle_x - 20)
+
+    def move_paddle_right(self):
+        if self.is_playing and not self.game_over:
+            self.paddle_x = min(600 - 80, self.paddle_x + 20) # 600 is game_area width, 80 is paddle width
 
 def index() -> rx.Component:
     # Welcome Page (Index)
@@ -102,6 +109,16 @@ def index() -> rx.Component:
                         rx.text(""),  # Empty text when playing
                     ),
                 ),
+                rx.cond(
+                    State.is_playing & ~State.game_over, # Only show buttons when playing
+                    rx.hstack(
+                        rx.button("Left", on_click=State.move_paddle_left),
+                        rx.button("Right", on_click=State.move_paddle_right),
+                        margin_top="1em",
+                        spacing="2",
+                    ),
+                    rx.box(), # Empty box when not playing
+                ),
                 align="center",
                 width="100%",
             ),
@@ -110,7 +127,3 @@ def index() -> rx.Component:
         ),
         fluid=True,
     )
-
-
-app = rx.App()
-app.add_page(index)
