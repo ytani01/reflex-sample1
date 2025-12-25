@@ -30,6 +30,6 @@ Reflex開発サーバーを起動するには、プロジェクトのルート�
     ```
 2.  Reflexアプリケーションを実行します。
     ```bash
-    uv run python -m reflex run
+    uv run reflex run
     ```
     サーバーが起動すると、`http://localhost:3000/`でアプリケーションにアクセスできるようになります。
