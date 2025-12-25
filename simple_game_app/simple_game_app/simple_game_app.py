@@ -6,6 +6,13 @@ import reflex as rx
 class State(rx.State):
     """The app state."""
     score: int = 0
+    is_playing: bool = False
+    game_over: bool = False
+    ball_x: int = 300  # Ball X position
+    ball_y: int = 50   # Ball Y position
+    ball_dx: int = 5   # Ball X direction speed
+    ball_dy: int = 5   # Ball Y direction speed
+    paddle_x: int = 260 # Paddle X position
 
 def index() -> rx.Component:
     # Welcome Page (Index)
@@ -30,7 +37,7 @@ def index() -> rx.Component:
                         background_color="blue",
                         position="absolute",
                         bottom="10px",
-                        left="calc(50% - 40px)", # Centered
+                        left=f"{State.paddle_x}px", # Bind to State.paddle_x
                     ),
                     rx.box(
                         id="ball",
@@ -39,8 +46,8 @@ def index() -> rx.Component:
                         background_color="red",
                         border_radius="50%",
                         position="absolute",
-                        bottom="25px", # Above paddle
-                        left="calc(50% - 7.5px)", # Centered
+                        bottom=f"{State.ball_y}px", # Bind to State.ball_y
+                        left=f"{State.ball_x}px", # Bind to State.ball_x
                     ),
                     id="game_area",
                     width="600px",
