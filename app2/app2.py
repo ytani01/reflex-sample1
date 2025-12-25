@@ -39,19 +39,6 @@ class State(rx.State):
                 600 - 80, self.paddle_x + 20
             )  # 600 is game_area width, 80 is paddle width
 
-    def check_game_over(self):
-        if self.ball_y <= 0:  # Ball reached bottom
-            self.game_over = True
-            self.is_playing = False
-
-    def update_ball_position(self):
-        # This will be implemented in a later task
-        # For now, just check game over condition
-        self.check_game_over()
-
-    def increment_score(self):
-        self.score += 1
-
 
 def index() -> rx.Component:
     # Welcome Page (Index)
@@ -149,4 +136,3 @@ def index() -> rx.Component:
 
 app = rx.App()
 app.add_page(index)
-
