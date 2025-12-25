@@ -28,6 +28,7 @@ class State(rx.State):
     def start_game(self):
         self.reset_game_state()
         self.is_playing = True
+        return rx.set_interval(self.update_ball_position, interval=50) # Update every 50ms
 
     def move_paddle_left(self):
         if self.is_playing and not self.game_over:
@@ -38,6 +39,41 @@ class State(rx.State):
             self.paddle_x = min(
                 600 - 80, self.paddle_x + 20
             )  # 600 is game_area width, 80 is paddle width
+
+    def check_game_over(self):
+        if self.ball_y <= 0:  # Ball reached bottom
+            self.game_over = True
+            self.is_playing = False
+            return rx.stop_propagation() # Stop propagation to prevent further updates
+
+    def update_ball_position(self):
+        if not self.is_playing or self.game_over:
+            return
+
+        # Move ball
+        self.ball_x += self.ball_dx
+        self.ball_y += self.ball_dy
+
+        # Wall collision (left/right)
+        if self.ball_x <= 0 or self.ball_x >= 600 - 15: # 600 is game_area width, 15 is ball width
+            self.ball_dx *= -1
+
+        # Wall collision (top)
+        if self.ball_y >= 400 - 15: # 400 is game_area height, 15 is ball height
+            self.ball_dy *= -1
+
+        # Paddle collision
+        if (
+            self.ball_y <= 10 + 10  # Ball bottom within paddle height (paddle bottom 10px, height 10px)
+            and self.ball_y >= 10 # Ball top at or below paddle bottom
+            and self.ball_x >= self.paddle_x
+            and self.ball_x <= self.paddle_x + 80 # 80 is paddle width
+            and self.ball_dy < 0 # Ball is moving downwards
+        ):
+            self.ball_dy *= -1
+            self.increment_score()
+
+        self.check_game_over()
 
 
 def index() -> rx.Component:
@@ -126,7 +162,6 @@ def index() -> rx.Component:
                 width="100%",
             ),
             width="100vw",
-            height="100vh", # min_heightに変更
         ),
         fluid=True,
         on_mount=State.reset_game_state,
