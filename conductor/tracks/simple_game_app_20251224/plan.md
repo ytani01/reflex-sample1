@@ -28,7 +28,7 @@
     - [x] Task: 画面上のタッチボタン（左右）の作成とイベントハンドラの割り当て [ac168be]
 - [ ] Task: ゲームオーバー条件とスコアリングの実装
     - [x] Task: ゲームオーバー判定ロジックの定義 [ac168be]
-    - [ ] Task: スコア計算ロジックの定義
+    - [x] Task: スコア計算ロジックの定義 [06df1b0]
     - [ ] Task: テスト - ゲームオーバーとスコアリングのテスト
     - [ ] Task: ゲームオーバー時の処理とスコア更新を実装
 - [ ] Task: Conductor - User Manual Verification 'コアゲームロジックの実装' (Protocol in workflow.md)
