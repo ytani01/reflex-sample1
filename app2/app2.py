@@ -28,7 +28,6 @@ class State(rx.State):
     def start_game(self):
         self.reset_game_state()
         self.is_playing = True
-        return rx.set_interval(self.update_ball_position, interval=50) # Update every 50ms
 
     def move_paddle_left(self):
         if self.is_playing and not self.game_over:
@@ -44,7 +43,6 @@ class State(rx.State):
         if self.ball_y <= 0:  # Ball reached bottom
             self.game_over = True
             self.is_playing = False
-            return rx.stop_propagation() # Stop propagation to prevent further updates
 
     def update_ball_position(self):
         if not self.is_playing or self.game_over:
@@ -74,6 +72,9 @@ class State(rx.State):
             self.increment_score()
 
         self.check_game_over()
+
+    def increment_score(self):
+        self.score += 1
 
 
 def index() -> rx.Component:
@@ -170,3 +171,4 @@ def index() -> rx.Component:
 
 app = rx.App()
 app.add_page(index)
+app.add_event_handler(State.update_ball_position, interval=50)
