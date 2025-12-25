@@ -112,16 +112,11 @@ def index() -> rx.Component:
                         rx.text(""),  # Empty text when playing
                     ),
                 ),
-                rx.cond(
-                    State.is_playing
-                    & ~State.game_over,  # Only show buttons when playing
-                    rx.hstack(
-                        rx.button("Left", on_click=State.move_paddle_left),
-                        rx.button("Right", on_click=State.move_paddle_right),
-                        margin_top="1em",
-                        spacing="2",
-                    ),
-                    rx.box(),  # Empty box when not playing
+                rx.hstack(
+                    rx.button("Left", on_click=State.move_paddle_left),
+                    rx.button("Right", on_click=State.move_paddle_right),
+                    margin_top="1em",
+                    spacing="2",
                 ),
                 align="center",
                 width="100%",
