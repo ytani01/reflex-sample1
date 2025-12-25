@@ -89,3 +89,28 @@ def test_paddle_movement_with_buttons(app_state_instance):
     app_state.paddle_x = initial_paddle_x
     app_state.move_paddle_left()
     assert app_state.paddle_x == initial_paddle_x
+
+
+def test_score_and_game_over(app_state_instance):
+    app_state = app_state_instance
+    
+    # Test increment_score
+    initial_score = app_state.score
+    app_state.increment_score()
+    assert app_state.score == initial_score + 1
+
+    # Test check_game_over
+    app_state.is_playing = True # Game must be playing for game over to be effective
+    app_state.game_over = False
+
+    # Simulate ball above game over threshold
+    app_state.ball_y = 10
+    app_state.check_game_over()
+    assert not app_state.game_over
+    assert app_state.is_playing
+
+    # Simulate ball below game over threshold
+    app_state.ball_y = -1
+    app_state.check_game_over()
+    assert app_state.game_over
+    assert not app_state.is_playing # Game should stop playing
