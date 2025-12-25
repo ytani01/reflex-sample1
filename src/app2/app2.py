@@ -24,6 +24,10 @@ class State(rx.State):
         self.ball_dx = 5
         self.ball_dy = 5
         self.paddle_x = 260
+    
+    def start_game(self):
+        self.reset_game_state()
+        self.is_playing = True
 
 
 def index() -> rx.Component:
@@ -69,12 +73,33 @@ def index() -> rx.Component:
                     position="relative",
                     overflow="hidden",
                 ),
-                rx.text(
-                    "Press SPACE to Start!",
-                    id="game_message",
-                    font_size="2em",
-                    margin_top="1em",
-                    color="blue",
+                rx.cond(
+                    State.game_over,
+                    rx.vstack(
+                        rx.text(
+                            "Game Over!",
+                            id="game_message",
+                            font_size="2em",
+                            margin_top="1em",
+                            color="red",
+                        ),
+                        rx.button(
+                            "Restart Game",
+                            on_click=State.start_game,
+                            margin_top="1em",
+                        ),
+                    ),
+                    rx.cond(
+                        ~State.is_playing & ~State.game_over, # Not playing and not game over
+                        rx.text(
+                            "Press SPACE to Start!",
+                            id="game_message",
+                            font_size="2em",
+                            margin_top="1em",
+                            color="blue",
+                        ),
+                        rx.text(""), # Empty text when playing
+                    ),
                 ),
                 align="center",
                 width="100%",
