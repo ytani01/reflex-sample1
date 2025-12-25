@@ -81,6 +81,10 @@ def index() -> rx.Component:
     # Welcome Page (Index)
     return rx.container(
         rx.center(
+            rx.cond(
+                State.is_playing & ~State.game_over, # Only run game loop if playing and not game over
+                rx.moment(interval=50, on_change=State.update_ball_position, format=""),
+            ),
             rx.vstack(
                 rx.hstack(
                     rx.text(
@@ -162,7 +166,6 @@ def index() -> rx.Component:
                 align="center",
                 width="100%",
             ),
-            width="100vw",
         ),
         fluid=True,
         on_mount=State.reset_game_state,
