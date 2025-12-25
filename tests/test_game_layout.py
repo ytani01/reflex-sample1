@@ -1,4 +1,4 @@
-from app2.app2 import index
+from app2.app2.app2 import index
 from reflex.components.radix.themes.typography.text import (
     Text as RxText,
 )  # Correct class for rx.text
@@ -67,7 +67,7 @@ def test_game_layout_initial_display():
     assert isinstance(score_display, RxText)
     assert (
         _get_component_text_content(score_display.children[0])
-        == '("Score: "+reflex___state____state__app2___app2____state.score_rx_state_)'
+        == '("Score: "+reflex___state____state__app2___app2___app2____state.score_rx_state_)'
     )
 
     # Verify game area
