@@ -175,12 +175,12 @@ def index() -> rx.Component:
 
 app = rx.App(
     head_components=[
-        rx.el.link(rel="manifest", href="/manifest.json"),
+        rx.el.link(rel="manifest", href="/assets/manifest.json"),
         rx.script(
             """
             if ('serviceWorker' in navigator) {
               window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').then(registration => {
+                navigator.serviceWorker.register('/assets/sw.js').then(registration => {
                   console.log('SW registered: ', registration);
                 }).catch(registrationError => {
                   console.log('SW registration failed: ', registrationError);
