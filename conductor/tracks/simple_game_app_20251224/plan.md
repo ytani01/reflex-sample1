@@ -30,7 +30,7 @@
     - [x] Task: ゲームオーバー判定ロジックの定義 [ac168be]
     - [x] Task: スコア計算ロジックの定義 [06df1b0]
     - [x] Task: テスト - ゲームオーバーとスコアリングのテスト [06df1b0]
-    - [ ] Task: ゲームオーバー時の処理とスコア更新を実装
+    - [x] Task: ゲームオーバー時の処理とスコア更新を実装 [06df1b0]
 - [ ] Task: Conductor - User Manual Verification 'コアゲームロジックの実装' (Protocol in workflow.md)
 
 ## Phase 3: SPA/PWA対応とビルド
