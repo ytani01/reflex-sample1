@@ -48,14 +48,12 @@ def test_game_layout_initial_display():
     score_display = find_component_by_id(root_component, "score_display")
     assert score_display is not None
     assert isinstance(score_display, RxText)
-    assert _get_component_text_content(score_display.children[0]) == '"Score: 0"'
+    assert _get_component_text_content(score_display.children[0]) == '("Score: "+reflex___state____state__simple_game_app___simple_game_app____state.score_rx_state_)'
 
     # Verify game area
     game_area = find_component_by_id(root_component, "game_area")
     assert game_area is not None
     assert isinstance(game_area, RxBox)
-    # Reflex component properties are often stored as attributes or in internal structures
-    # Trying direct attribute access first, then _internal_props
     assert (
         getattr(game_area, "width", None) == "600px"
         or game_area._internal_props.get("width") == "600px"
@@ -64,6 +62,16 @@ def test_game_layout_initial_display():
         getattr(game_area, "height", None) == "400px"
         or game_area._internal_props.get("height") == "400px"
     )
+
+    # Verify paddle
+    paddle = find_component_by_id(game_area, "paddle")
+    assert paddle is not None
+    assert isinstance(paddle, RxBox)
+
+    # Verify ball
+    ball = find_component_by_id(game_area, "ball")
+    assert ball is not None
+    assert isinstance(ball, RxBox)
 
     # Verify game message
     game_message = find_component_by_id(root_component, "game_message")
