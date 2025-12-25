@@ -83,7 +83,7 @@ def index() -> rx.Component:
         rx.center(
             rx.cond(
                 State.is_playing & ~State.game_over, # Only run game loop if playing and not game over
-                rx.moment(interval=50, on_change=State.update_ball_position, format=""),
+                rx.moment(key=str(State.is_playing), interval=50, on_change=State.update_ball_position, format=""),
             ),
             rx.vstack(
                 rx.hstack(
