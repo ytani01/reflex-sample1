@@ -7,7 +7,9 @@ authors = [
     { name = "Yoichi Tanibayashi", email = "yoichi@tanibayashi.jp" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "reflex>=0.8.24.post1",
+]
 
 [project.scripts]
 app2 = "app2:main"
@@ -15,3 +17,15 @@ app2 = "app2:main"
 [build-system]
 requires = ["uv_build>=0.9.18,<0.10.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = [
+    ".",
+    "simple_game_app",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
