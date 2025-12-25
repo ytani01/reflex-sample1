@@ -14,6 +14,16 @@ class State(rx.State):
     ball_dy: int = 5   # Ball Y direction speed
     paddle_x: int = 260 # Paddle X position
 
+    def reset_game_state(self):
+        self.score = 0
+        self.is_playing = False
+        self.game_over = False
+        self.ball_x = 300
+        self.ball_y = 50
+        self.ball_dx = 5
+        self.ball_dy = 5
+        self.paddle_x = 260
+
 def index() -> rx.Component:
     # Welcome Page (Index)
     return rx.container(
