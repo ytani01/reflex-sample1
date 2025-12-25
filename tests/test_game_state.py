@@ -1,8 +1,5 @@
-from app2.app2 import State
-
-
-def test_initial_game_state():
-    app_state = State()
+def test_initial_game_state(app_state_instance):
+    app_state = app_state_instance
     assert app_state.score == 0
     assert not app_state.is_playing
     assert not app_state.game_over
@@ -13,8 +10,8 @@ def test_initial_game_state():
     assert app_state.paddle_x == 260
 
 
-def test_reset_game_state():
-    app_state = State()
+def test_reset_game_state(app_state_instance):
+    app_state = app_state_instance
     # Modify some state variables
     app_state.score = 100
     app_state.is_playing = True
@@ -38,8 +35,8 @@ def test_reset_game_state():
     assert app_state.paddle_x == 260
 
 
-def test_start_game_state_transition():
-    app_state = State()
+def test_start_game_state_transition(app_state_instance):
+    app_state = app_state_instance
     # Initial state should be not playing, not game over
     assert not app_state.is_playing
     assert not app_state.game_over
@@ -64,8 +61,8 @@ def test_start_game_state_transition():
     assert app_state.paddle_x == 260
 
 
-def test_paddle_movement_with_buttons():
-    app_state = State()
+def test_paddle_movement_with_buttons(app_state_instance):
+    app_state = app_state_instance
     app_state.is_playing = True  # Paddle should only move when game is playing
     initial_paddle_x = app_state.paddle_x
 
