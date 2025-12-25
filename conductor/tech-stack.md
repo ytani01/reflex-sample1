@@ -14,6 +14,7 @@
 
 ## Development Tools
 *   **pytest:** Testing framework.
+*   **pytest-cov:** Pytest plugin for coverage reporting.
 *   **ruff:** Python linter and formatter.
 *   **mypy:** Static type checker.
 *   **git:** Version control system.

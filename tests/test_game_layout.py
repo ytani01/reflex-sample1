@@ -19,21 +19,31 @@ def find_all_components_by_id(component, component_id, found_components=None):
     ):
         if component._internal_props.get("id") == component_id:
             found_components.append(component)
-        
+
         # Check if it's an rx.cond component
         if "cond_state" in component._internal_props:
             # Recursively search in true_value and false_value branches
             if "true_value" in component._internal_props:
-                find_all_components_by_id(component._internal_props["true_value"], component_id, found_components)
+                find_all_components_by_id(
+                    component._internal_props["true_value"],
+                    component_id,
+                    found_components,
+                )
             if "false_value" in component._internal_props:
-                find_all_components_by_id(component._internal_props["false_value"], component_id, found_components)
+                find_all_components_by_id(
+                    component._internal_props["false_value"],
+                    component_id,
+                    found_components,
+                )
 
     if hasattr(component, "children") and component.children:
         if isinstance(component.children, list):
             for child in component.children:
                 find_all_components_by_id(child, component_id, found_components)
         else:
-            find_all_components_by_id(component.children, component_id, found_components)
+            find_all_components_by_id(
+                component.children, component_id, found_components
+            )
     return found_components
 
 
@@ -85,7 +95,7 @@ def test_game_layout_initial_display():
 
     # Verify game message - check both conditional messages exist
     game_messages = find_all_components_by_id(root_component, "game_message")
-    
+
     # Expecting two game_message components in the tree due to rx.cond
     assert len(game_messages) == 2
 
@@ -97,14 +107,13 @@ def test_game_layout_initial_display():
             start_message = msg_comp
         elif content == '"Game Over!"':
             game_over_message = msg_comp
-    
+
     assert start_message is not None
     assert game_over_message is not None
-    
+
     # Assert that "Press SPACE to Start!" is the one that would be visible
     # This part is more complex as it requires evaluating the cond_state at test time.
     # For now, we assert that both message components exist.
     # The current test setup doesn't allow easy evaluation of State in test context
     # so we can't assert which rx.cond branch is taken directly.
     # Instead, we assert that the structure to support it is there.
-
