@@ -1,15 +1,15 @@
 # Track Plan: Simple Reflex Game Application Prototype
 
-## Phase 1: Reflex環境のセットアップと基本的なゲーム構造
+## Phase 1: Reflex環境のセットアップと基本的なゲーム構造 [checkpoint: d71553e]
 
-- [~] Task: Reflexプロジェクトの初期化と環境設定
+- [x] Task: Reflexプロジェクトの初期化と環境設定
     - [x] Task: Reflex CLIのインストールと新規プロジェクトの作成
     - [x] Task: 開発環境の起動と動作確認
-- [ ] Task: 基本的なゲーム画面のUIコンポーネントの作成
+- [x] Task: 基本的なゲーム画面のUIコンポーネントの作成
     - [x] Task: Reflexのコンポーネントを使用してゲームのメイン画面レイアウトを設計 [d1f1477]
     - [x] Task: テスト - ゲーム画面の初期表示テスト [d1f1477]
     - [x] Task: ゲーム画面の基本UI要素（スコア表示、ゲームエリアなど）を実装 [d571d03]
-- [ ] Task: ゲームの状態管理ロジックの定義
+- [x] Task: ゲームの状態管理ロジックの定義
     - [x] Task: ゲームの状態（例：スコア、ゲームオーバーフラグ）を管理するReflexのStateを作成 [a58c646]
     - [x] Task: テスト - ゲーム状態の初期化テスト [a58c646]
     - [x] Task: 初期ゲーム状態のセットアップ [ce1eecf]
