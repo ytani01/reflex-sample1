@@ -36,8 +36,8 @@ class State(rx.State):
     def move_paddle_right(self):
         if self.is_playing and not self.game_over:
             self.paddle_x = min(
-                600 - 80, self.paddle_x + 20
-            )  # 600 is game_area width, 80 is paddle width
+                400 - 80, self.paddle_x + 20
+            )  # 400 is game_area width, 80 is paddle width
 
     def check_game_over(self):
         if self.ball_y <= 0:  # Ball reached bottom
@@ -53,7 +53,7 @@ class State(rx.State):
         self.ball_y += self.ball_dy
 
         # Wall collision (left/right)
-        if self.ball_x <= 0 or self.ball_x >= 600 - 15: # 600 is game_area width, 15 is ball width
+        if self.ball_x <= 0 or self.ball_x >= 400 - 15: # 400 is game_area width, 15 is ball width
             self.ball_dx *= -1
 
         # Wall collision (top)
@@ -83,7 +83,7 @@ def index() -> rx.Component:
         rx.center(
             rx.cond(
                 State.is_playing & ~State.game_over, # Only run game loop if playing and not game over
-                rx.moment(key=str(State.is_playing), interval=50, on_change=State.update_ball_position, format=""),
+                rx.box(rx.moment(key=str(State.is_playing), interval=50, on_change=State.update_ball_position, format=""), display="none"),
             ),
             rx.vstack(
                 rx.hstack(
@@ -99,27 +99,27 @@ def index() -> rx.Component:
                 rx.box(
                     rx.box(
                         id="paddle",
-                        width=f"calc(80 / 600 * 100%)",
+                        width=f"calc(80 / 400 * 100%)",
                         height=f"calc(10 / 400 * 100%)",
                         background_color="blue",
                         position="absolute",
                         bottom=f"calc(10 / 400 * 100%)",
-                        left=f"calc({State.paddle_x} / 600 * 100%)",  # Bind to State.paddle_x
+                        left=f"calc({State.paddle_x} / 400 * 100%)",  # Bind to State.paddle_x
                     ),
                     rx.box(
                         id="ball",
-                        width=f"calc(15 / 600 * 100%)",
+                        width=f"calc(15 / 400 * 100%)",
                         height=f"calc(15 / 400 * 100%)",
                         background_color="red",
                         border_radius="50%",
                         position="absolute",
                         bottom=f"calc({State.ball_y} / 400 * 100%)",  # Bind to State.ball_y
-                        left=f"calc({State.ball_x} / 600 * 100%)",  # Bind to State.ball_x
+                        left=f"calc({State.ball_x} / 400 * 100%)",  # Bind to State.ball_x
                     ),
                     id="game_area",
                     width="100%", # Use 100% width of its parent vstack
-                    max_width="600px", # Max width should be 600px
-                    aspect_ratio="600 / 400", # Maintain aspect ratio
+                    max_width="400px", # Max width should be 400px for a square game
+                    aspect_ratio="1", # Maintain aspect ratio 1:1 for a square
                     border="2px solid black",
                     background_color="lightgray",
                     position="relative",
