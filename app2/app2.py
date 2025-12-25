@@ -99,26 +99,27 @@ def index() -> rx.Component:
                 rx.box(
                     rx.box(
                         id="paddle",
-                        width="80px",
-                        height="10px",
+                        width=f"calc(80 / 600 * 100%)",
+                        height=f"calc(10 / 400 * 100%)",
                         background_color="blue",
                         position="absolute",
-                        bottom="10px",
-                        left=f"{State.paddle_x}px",  # Bind to State.paddle_x
+                        bottom=f"calc(10 / 400 * 100%)",
+                        left=f"calc({State.paddle_x} / 600 * 100%)",  # Bind to State.paddle_x
                     ),
                     rx.box(
                         id="ball",
-                        width="15px",
-                        height="15px",
+                        width=f"calc(15 / 600 * 100%)",
+                        height=f"calc(15 / 400 * 100%)",
                         background_color="red",
                         border_radius="50%",
                         position="absolute",
-                        bottom=f"{State.ball_y}px",  # Bind to State.ball_y
-                        left=f"{State.ball_x}px",  # Bind to State.ball_x
+                        bottom=f"calc({State.ball_y} / 400 * 100%)",  # Bind to State.ball_y
+                        left=f"calc({State.ball_x} / 600 * 100%)",  # Bind to State.ball_x
                     ),
                     id="game_area",
-                    width="600px",
-                    height="400px",
+                    width="100%", # Use 100% width of its parent vstack
+                    max_width="600px", # Max width should be 600px
+                    aspect_ratio="600 / 400", # Maintain aspect ratio
                     border="2px solid black",
                     background_color="lightgray",
                     position="relative",
