@@ -100,29 +100,33 @@ def index() -> rx.Component:
                         ),
                     ),
                     rx.cond(
-                        ~State.is_playing
-                        & ~State.game_over,  # Not playing and not game over
-                        rx.text(
-                            "Press SPACE to Start!",
-                            id="game_message",
+                        ~State.is_playing, # Only show start button if not playing
+                        rx.button(
+                            "Press to Start!", # Simplified message
+                            on_click=State.start_game,
+                            id="start_button",
                             font_size="2em",
                             margin_top="1em",
                             color="blue",
                         ),
-                        rx.text(""),  # Empty text when playing
+                        rx.box(), # Empty box when playing or game over
                     ),
                 ),
-                rx.hstack(
-                    rx.button("Left", on_click=State.move_paddle_left),
-                    rx.button("Right", on_click=State.move_paddle_right),
-                    margin_top="1em",
-                    spacing="2",
+                rx.cond(
+                    State.is_playing & ~State.game_over, # Only show paddle buttons when playing
+                    rx.hstack(
+                        rx.button("Left", on_click=State.move_paddle_left),
+                        rx.button("Right", on_click=State.move_paddle_right),
+                        margin_top="1em",
+                        spacing="2",
+                    ),
+                    rx.box(), # Empty box when not playing
                 ),
                 align="center",
                 width="100%",
             ),
             width="100vw",
-            height="100vh",
+            height="100vh", # min_heightに変更
         ),
         fluid=True,
         on_mount=State.reset_game_state,
