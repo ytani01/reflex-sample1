@@ -10,7 +10,7 @@
     - [x] Task: テスト - ゲーム画面の初期表示テスト [d1f1477]
     - [x] Task: ゲーム画面の基本UI要素（スコア表示、ゲームエリアなど）を実装 [d571d03]
 - [ ] Task: ゲームの状態管理ロジックの定義
-    - [ ] Task: ゲームの状態（例：スコア、ゲームオーバーフラグ）を管理するReflexのStateを作成
+    - [x] Task: ゲームの状態（例：スコア、ゲームオーバーフラグ）を管理するReflexのStateを作成 [a58c646]
     - [ ] Task: テスト - ゲーム状態の初期化テスト
     - [ ] Task: 初期ゲーム状態のセットアップ
 - [ ] Task: Conductor - User Manual Verification 'Reflex環境のセットアップと基本的なゲーム構造' (Protocol in workflow.md)
